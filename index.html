@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-forces="swiss" data-mood="void">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontier Tower Hyperblog Builder</title>
+    <meta name="description" content="Floor-aware newsletter generator from structured event feeds for Frontier Tower.">
+    <!-- Controlled Chaos Tokens -->
+    <link rel="stylesheet" href="tokens/color.css">
+    <link rel="stylesheet" href="tokens/forces.css">
+    <link rel="stylesheet" href="tokens/layout.css">
+    <link rel="stylesheet" href="tokens/motion.css">
+    <link rel="stylesheet" href="tokens/typography.css">
+    <!-- App Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --font-voice-monument: 'Space Grotesk', sans-serif;
+        --font-voice-swiss: 'Inter', sans-serif;
+      }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- ═══════════ LEFT PANEL ═══════════ -->
+        <div class="left-panel">
+            <div class="header">
+                <div class="logo-container">
+                    <div class="logo-mark"></div>
+                    <div>
+                        <h1>Frontier Tower</h1>
+                        <p>Floor-aware newsletter generator from structured event feeds</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Source -->
+            <div class="section-block">
+                <label class="section-label">Data Source</label>
+                <div class="data-source-buttons">
+                    <button id="btn-fetch-live" class="btn-live">Fetch Live Events</button>
+                    <button id="btn-load-data">Load Sample Data</button>
+                </div>
+                <span class="helper-text" id="data-source-status">No data loaded</span>
+            </div>
+
+            <!-- Source Mode -->
+            <div class="section-block">
+                <label class="section-label">Source Mode</label>
+                <div class="mode-selector" id="mode-selector">
+                    <button class="mode-btn active" data-mode="ft-feed">FT Feed</button>
+                    <button class="mode-btn" data-mode="luma">Luma Import</button>
+                    <button class="mode-btn" data-mode="manual">Manual Only</button>
+                </div>
+            </div>
+
+            <!-- FT Feed Input -->
+            <div class="input-group" id="ft-feed-section">
+                <label for="ft-feed-input">Frontier Tower Event Feed (JSON)</label>
+                <textarea id="ft-feed-input" placeholder='[{"id":"evt_1","title":"...","start_at":"...","floor_code":"F2",...}]' rows="6"></textarea>
+                <div class="file-upload-row">
+                    <label class="file-upload-btn" for="json-file-upload">Upload JSON File</label>
+                    <input type="file" id="json-file-upload" accept=".json" hidden>
+                    <span class="helper-text" id="file-upload-status">No file selected</span>
+                </div>
+            </div>
+
+            <!-- Luma Fallback Input -->
+            <div class="input-group hidden" id="luma-section">
+                <label for="luma-input">Raw Luma Event Text</label>
+                <textarea id="luma-input" placeholder="Paste raw Luma event text here...&#10;• Event Name (F2)&#10;• Another Event" rows="5"></textarea>
+            </div>
+
+            <!-- Floor Notes (collapsible) -->
+            <details class="collapsible-section" id="notes-section">
+                <summary class="section-label clickable">Floor / Committee Notes (optional)</summary>
+                <div class="collapsible-body">
+                    <textarea id="floor-notes" placeholder="F2: Builder energy is strong after the sprint.&#10;F11: Breakfast rituals continue with a steady cohort." rows="4"></textarea>
+                </div>
+            </details>
+
+            <!-- Time Toggle -->
+            <div class="section-block">
+                <label class="section-label">Time Window</label>
+                <div class="mode-selector" id="time-toggle">
+                    <button class="mode-btn active" data-window="all">All Events</button>
+                    <button class="mode-btn" data-window="past">Past 30 Days</button>
+                    <button class="mode-btn" data-window="future">Next 30 Days</button>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="btn-normalize" class="secondary">Normalize Events</button>
+                <button id="btn-generate">Generate Newsletter</button>
+                <button id="btn-preview" class="btn-preview">Preview ↗</button>
+            </div>
+            <div class="controls export-row">
+                <button id="btn-copy-html" class="secondary small">Copy HTML</button>
+                <button id="btn-copy-md" class="secondary small">Copy Markdown</button>
+            </div>
+        </div>
+
+        <!-- ═══════════ RIGHT PANEL ═══════════ -->
+        <div class="right-panel">
+            <!-- Event Summary -->
+            <details class="collapsible-section" id="event-summary-section">
+                <summary class="output-section-title clickable">Event Summary</summary>
+                <div class="collapsible-body" id="event-summary">
+                    <div class="empty-state">No events loaded.</div>
+                </div>
+            </details>
+
+            <!-- Floor Mapping Preview -->
+            <details class="collapsible-section" id="floor-map-section">
+                <summary class="output-section-title clickable">Floor Mapping</summary>
+                <div class="collapsible-body" id="floor-map-preview">
+                    <div class="empty-state">Run "Normalize Events" to see floor assignments.</div>
+                </div>
+            </details>
+
+            <!-- Hyperblog Output -->
+            <div class="output-block">
+                <div class="output-header">
+                    <h2>Generated Hyperblog</h2>
+                </div>
+                <div id="hyperblog-output" class="hyperblog-output">
+                    <div class="hyperblog-empty">
+                        <span>Awaiting synthesis...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pipeline Overlay -->
+    <div id="pipeline-overlay" class="pipeline-overlay">
+        <div class="pipeline-box">
+            <div class="pipeline-title">Processing Pipeline</div>
+            <div class="pipeline-step" id="step-1">
+                <div class="step-icon"></div>
+                <span>Loading Event Feed</span>
+            </div>
+            <div class="pipeline-step" id="step-2">
+                <div class="step-icon"></div>
+                <span>Mapping Floors</span>
+            </div>
+            <div class="pipeline-step" id="step-3">
+                <div class="step-icon"></div>
+                <span>Detecting Signals</span>
+            </div>
+            <div class="pipeline-step" id="step-4">
+                <div class="step-icon"></div>
+                <span>Composing Hyperblog</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Narrative Pipeline Modules -->
+    <script src="js/floorVoiceSeeds.js"></script>
+    <script src="js/groupEventsByNarrativeFloor.js"></script>
+    <script src="js/scoreThemes.js"></script>
+    <script src="js/extractEmergingThreads.js"></script>
+    <script src="js/generateFloorNarrative.js"></script>
+    <script src="js/archetypes.js"></script>
+    <script src="js/key-moments.js"></script>
+    <script src="js/forward-signal.js"></script>
+    <script src="js/confluence.js"></script>
+    <!-- App -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "evt_01",
+    "title": "FT Internal Hackathon Sprint 2",
+    "start_at": "2026-03-08T10:00:00",
+    "description": "48-hour hackathon sprint. Build something that ships.",
+    "url": "https://lu.ma/ft-hackathon-2",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["hackathon", "build"],
+    "visibility": "internal"
+  },
+  {
+    "id": "evt_02",
+    "title": "Spaceship Co-working Wednesday",
+    "start_at": "2026-03-12T14:00:00",
+    "description": "Open co-working session on F2. Bring your laptop and your focus.",
+    "url": "https://lu.ma/ft-cowork-wed",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["coworking"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_03",
+    "title": "Builder Demo Night",
+    "start_at": "2026-03-19T18:00:00",
+    "description": "Residents demo what they shipped during the hackathon sprint.",
+    "url": "https://lu.ma/ft-demo-night",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["demo", "build"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_04",
+    "title": "Spaceship Strategy Sync",
+    "start_at": "2026-04-02T10:00:00",
+    "description": "Monthly planning session for F2 residents and committee leads.",
+    "url": "https://lu.ma/ft-strategy-sync",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["planning"],
+    "visibility": "internal"
+  },
+  {
+    "id": "evt_05",
+    "title": "Longevity Breakfast Circle",
+    "start_at": "2026-03-10T08:00:00",
+    "description": "Weekly accountability breakfast. Bio-tracking check-ins and guest speaker.",
+    "url": "https://lu.ma/ft-longevity-bfast",
+    "floor_code": "F11",
+    "floor_name": "Longevity & Health",
+    "tags": ["breakfast", "wellness", "recurring"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_06",
+    "title": "Health Metrics Workshop",
+    "start_at": "2026-03-22T11:00:00",
+    "description": "Hands-on session on personal bio-tracking tools and protocols.",
+    "url": "https://lu.ma/ft-health-metrics",
+    "floor_code": "F11",
+    "floor_name": "Longevity & Health",
+    "tags": ["workshop", "health"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_07",
+    "title": "Accountability Tea Circle",
+    "start_at": "2026-04-07T08:30:00",
+    "description": "Morning accountability session with tea and journaling.",
+    "url": "https://lu.ma/ft-tea-circle",
+    "floor_code": "F11",
+    "floor_name": "Longevity & Health",
+    "tags": ["wellness", "recurring"],
+    "visibility": "internal"
+  },
+  {
+    "id": "evt_08",
+    "title": "AI Agents Deep Dive",
+    "start_at": "2026-03-14T17:00:00",
+    "description": "Technical workshop on multi-agent orchestration patterns.",
+    "url": "https://lu.ma/ft-ai-agents",
+    "floor_code": "F9",
+    "floor_name": "AI",
+    "tags": ["ai", "workshop"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_09",
+    "title": "AI x Crypto Salon",
+    "start_at": "2026-03-26T18:30:00",
+    "description": "Cross-domain salon exploring intersections of AI and decentralized systems.",
+    "url": "https://lu.ma/ft-ai-crypto",
+    "floor_code": "F9",
+    "floor_name": "AI",
+    "tags": ["ai", "salon"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_10",
+    "title": "LLM Paper Reading Group",
+    "start_at": "2026-04-04T16:00:00",
+    "description": "Bi-weekly paper reading session. This week: tool-use and reasoning.",
+    "url": "https://lu.ma/ft-paper-reading",
+    "floor_code": "F9",
+    "floor_name": "AI",
+    "tags": ["ai", "knowledge", "recurring"],
+    "visibility": "internal"
+  },
+  {
+    "id": "evt_f6_01",
+    "title": "Open Mic Night: Music & Spoken Word",
+    "start_at": "2026-03-13T19:30:00",
+    "description": "Residents shared original music and spoken word. Guitars, synths, and one person who brought a theremin. Raw energy.",
+    "url": "https://lu.ma/ft-open-mic",
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["music", "performance", "poetry"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_f6_02",
+    "title": "Late Night DJ Takeover",
+    "start_at": "2026-03-20T21:00:00",
+    "description": "Resident DJs running techno and ambient sets until late. Small crowd, deep listening, no phones out.",
+    "url": null,
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["DJ", "techno", "underground", "music"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_f6_03",
+    "title": "Improv Comedy Lab",
+    "start_at": "2026-04-03T19:00:00",
+    "description": "Drop-in improv session. No experience required. Learning to fail in front of people — the whole point.",
+    "url": "https://lu.ma/ft-improv",
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["improv", "comedy", "performance"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_f6_04",
+    "title": "Poetry Slam & Dance Night",
+    "start_at": "2026-04-08T20:00:00",
+    "description": "Spoken word followed by a dance set. Where language meets the body. The floor's most chaotic event format.",
+    "url": null,
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["poetry", "dance", "performance", "art"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_11",
+    "title": "Tower-wide Town Hall",
+    "start_at": "2026-03-15T12:00:00",
+    "description": "Monthly all-hands with floor updates and community announcements.",
+    "url": "https://lu.ma/ft-townhall-mar",
+    "floor_code": null,
+    "floor_name": null,
+    "tags": ["community"],
+    "visibility": "public"
+  },
+  {
+    "id": "evt_12",
+    "title": "New Resident Welcome Mixer",
+    "start_at": "2026-04-10T17:30:00",
+    "description": "Social mixer for new tower residents. Hosted in the commons.",
+    "url": null,
+    "floor_code": null,
+    "floor_name": null,
+    "tags": ["social"],
+    "visibility": "public"
+  }
+]

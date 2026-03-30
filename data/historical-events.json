@@ -1,0 +1,222 @@
+[
+  {
+    "id": "hist_f9_01",
+    "title": "Agent Harness Workshop",
+    "start_at": "2026-02-10T17:00:00",
+    "description": "Building execution harnesses for autonomous agent loops. Hands-on session with tool-use patterns and memory scaffolding.",
+    "floor_code": "F9",
+    "floor_name": "AI",
+    "tags": ["agent", "harness", "workshop"],
+    "visibility": "internal",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f9_02",
+    "title": "Multi-Agent Orchestration Patterns",
+    "start_at": "2026-02-18T16:00:00",
+    "description": "Deep dive into hierarchical vs peer-to-peer agent coordination. Participants built prototype orchestrators.",
+    "floor_code": "F9",
+    "floor_name": "AI",
+    "tags": ["agent", "orchestration", "prototype"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f9_03",
+    "title": "Memory Systems for Autonomous Workflows",
+    "start_at": "2026-02-24T17:30:00",
+    "description": "Workshop on persistent memory architectures for long-running agent workflows. Vector stores, context windows, retrieval patterns.",
+    "floor_code": "F9",
+    "floor_name": "AI",
+    "tags": ["memory", "workflow", "autonomous"],
+    "visibility": "internal",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f9_04",
+    "title": "Research Sprint: Tool-Use and Reasoning",
+    "start_at": "2026-01-28T15:00:00",
+    "description": "Bi-weekly paper reading group focused on function-calling and chain-of-thought reasoning in LLMs.",
+    "floor_code": "F9",
+    "floor_name": "AI",
+    "tags": ["research", "ai", "recurring"],
+    "visibility": "internal",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f9_05",
+    "title": "Prototype Night: Agent Demos",
+    "start_at": "2026-02-05T18:00:00",
+    "description": "Residents demoed autonomous agents they built during the week. Three working prototypes shipped live.",
+    "floor_code": "F9",
+    "floor_name": "AI",
+    "tags": ["prototype", "demo", "agent"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f9_06",
+    "title": "Execution Loop Deep Dive",
+    "start_at": "2026-01-15T17:00:00",
+    "description": "Technical session on building reliable execution loops with error recovery and retry logic for agent systems.",
+    "floor_code": "F9",
+    "floor_name": "AI",
+    "tags": ["execution", "loop", "build"],
+    "visibility": "internal",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f6_01",
+    "title": "Underground Music Night",
+    "start_at": "2026-02-07T20:00:00",
+    "description": "Live sets from three resident DJs. Techno, ambient, and experimental. The room was packed by 10pm.",
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["music", "DJ", "techno", "underground"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f6_02",
+    "title": "Improv Comedy Lab",
+    "start_at": "2026-02-14T19:00:00",
+    "description": "Drop-in improv session. No scripts. Half the participants had never done improv before. It got weird fast.",
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["improv", "comedy", "performance"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f6_03",
+    "title": "Poetry and Spoken Word Open Mic",
+    "start_at": "2026-02-21T19:30:00",
+    "description": "Residents shared original work. Themes ranged from displacement to machine consciousness. Raw, unpolished, real.",
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["poetry", "performance", "art"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f6_04",
+    "title": "Clown Workshop: Physical Comedy Fundamentals",
+    "start_at": "2026-01-30T18:00:00",
+    "description": "Movement-based clown workshop. Learning to fail publicly. Surprisingly hard, surprisingly cathartic.",
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["clown", "performance", "dance"],
+    "visibility": "internal",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f6_05",
+    "title": "Fashion x Sound: Wearable Instruments",
+    "start_at": "2026-02-28T17:00:00",
+    "description": "Cross-disciplinary session merging fashion design with sound synthesis. Participants built wearable instruments from scratch.",
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["fashion", "music", "art"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f6_06",
+    "title": "Late Night DJ Set: Ambient Techno",
+    "start_at": "2026-01-17T22:00:00",
+    "description": "Ambient techno session running until 2am. Small crowd, deep listening. The kind of night the floor was built for.",
+    "floor_code": "F6",
+    "floor_name": "Art & Music",
+    "tags": ["DJ", "techno", "underground", "music"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f2_01",
+    "title": "Frontier Tower Open Day",
+    "start_at": "2026-02-01T10:00:00",
+    "description": "Public open day. Tours of all floors, resident introductions, and a builder showcase. 80+ visitors.",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["open day", "builders", "coordination"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f2_02",
+    "title": "Governance Working Group",
+    "start_at": "2026-02-08T11:00:00",
+    "description": "Monthly governance session. Discussed floor budgets, shared resource allocation, and community policies.",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["governance", "coordination", "town hall"],
+    "visibility": "internal",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f2_03",
+    "title": "48-Hour Hackathon: Build What Matters",
+    "start_at": "2026-02-15T09:00:00",
+    "description": "Full weekend hackathon. 12 teams, 48 hours, real shipping deadlines. Three projects continued building after the event.",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["hackathon", "builders", "sprint"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f2_04",
+    "title": "Bittensor Builders Meetup",
+    "start_at": "2026-02-22T14:00:00",
+    "description": "Decentralized AI infrastructure session. Bittensor subnet operators shared deployment learnings.",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["bittensor", "decentralized", "builders"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f2_05",
+    "title": "New Resident Onboarding",
+    "start_at": "2026-01-25T10:00:00",
+    "description": "Orientation for new tower residents. Floor introductions, key access, community norms walkthrough.",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["onboarding", "coordination", "founders"],
+    "visibility": "internal",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f2_06",
+    "title": "Decentralized Coordination Workshop",
+    "start_at": "2026-01-18T13:00:00",
+    "description": "Workshop on decentralized governance models for physical spaces. Case studies from Frontier Tower and peer buildings.",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["decentralized", "governance", "coordination"],
+    "visibility": "public",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f2_07",
+    "title": "Founders Dinner",
+    "start_at": "2026-02-12T19:00:00",
+    "description": "Intimate dinner for tower founders and early residents. Retrospective on the first year and forward planning.",
+    "floor_code": "F2",
+    "floor_name": "Spaceship",
+    "tags": ["founders", "coordination"],
+    "visibility": "internal",
+    "source": "historical"
+  },
+  {
+    "id": "hist_f2_08",
+    "title": "Spaceship Launch Night",
+    "start_at": "2026-01-10T18:00:00",
+    "description": "Inaugural launch event for the Spaceship floor. New projects pitched, community introductions, and first docking protocols established.",
+    "floor_code": "spaceship",
+    "floor_name": "Spaceship",
+    "tags": ["onboarding", "builders", "coordination"],
+    "visibility": "public",
+    "source": "historical"
+  }
+]
