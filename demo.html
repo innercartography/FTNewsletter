@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontier Signal — Demo</title>
+    <meta name="description" content="The sensing layer behind the Frontier Tower newsletter. Product walkthrough and architecture.">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0A0A0A;
+            --surface: rgba(18, 14, 28, 0.6);
+            --text: #EBEBEB;
+            --dim: rgba(235,235,235,0.45);
+            --muted: rgba(235,235,235,0.25);
+            --accent: #938DEE;
+            --purple-dark: #764AE2;
+            --lavender: #C2C9FA;
+            --coral: #e17055;
+            --teal: #00cec9;
+            --green: #55efc4;
+            --border: rgba(147,141,238,0.12);
+            --border-strong: rgba(147,141,238,0.25);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(147,141,238,0.15); border-radius: 3px; }
+
+        /* ── NAV ── */
+        .demo-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(10,10,10,0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.7rem 2rem;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .demo-nav-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--lavender);
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+        .demo-nav-brand .dot {
+            width: 6px; height: 6px;
+            background: var(--coral);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--coral);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+        .demo-nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .demo-nav-links a {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .demo-nav-links a:hover { color: var(--text); }
+        .btn-app {
+            background: var(--purple-dark);
+            color: var(--text);
+            border: 1px solid var(--accent);
+            padding: 0.4rem 0.9rem;
+            border-radius: 3px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-app:hover {
+            background: var(--accent);
+            box-shadow: 0 0 16px rgba(147,141,238,0.25);
+            transform: translateY(-1px);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 30%, rgba(118,74,226,0.08), transparent 60%),
+                        radial-gradient(ellipse at 80% 70%, rgba(225,112,85,0.04), transparent 50%);
+        }
+        .hero-badge {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--coral);
+            border: 1px solid rgba(225,112,85,0.25);
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 span { color: var(--accent); }
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--dim);
+            max-width: 560px;
+            line-height: 1.7;
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        .hero-quote {
+            position: relative;
+            max-width: 480px;
+            padding: 1.2rem 1.8rem;
+            border-left: 2px solid var(--accent);
+            text-align: left;
+            margin-top: 1rem;
+        }
+        .hero-quote p {
+            font-size: 0.82rem;
+            color: var(--dim);
+            font-style: italic;
+            line-height: 1.7;
+        }
+        .hero-quote .attr {
+            font-size: 0.62rem;
+            color: var(--muted);
+            font-style: normal;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 0.5rem;
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+        .section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            line-height: 1.25;
+        }
+        .section p {
+            font-size: 0.88rem;
+            color: var(--dim);
+            max-width: 62ch;
+            margin-bottom: 1rem;
+        }
+        .divider {
+            max-width: 900px; margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+        }
+
+        /* ── PRODUCT CARDS ── */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin: 2.5rem 0;
+        }
+        @media (max-width: 700px) { .product-grid { grid-template-columns: 1fr; } }
+        .product-card {
+            padding: 1.6rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        .product-card.card-signal {
+            background: linear-gradient(135deg, rgba(225,112,85,0.06), rgba(10,10,10,0.85));
+            border-color: rgba(225,112,85,0.15);
+        }
+        .product-card.card-signal:hover { border-color: rgba(225,112,85,0.3); }
+        .product-card.card-moments {
+            background: linear-gradient(135deg, rgba(118,74,226,0.06), rgba(10,10,10,0.85));
+            border-color: rgba(147,141,238,0.15);
+        }
+        .product-card.card-moments:hover { border-color: rgba(147,141,238,0.3); }
+        .product-card.card-confluence {
+            background: linear-gradient(135deg, rgba(0,206,201,0.05), rgba(10,10,10,0.85));
+            border-color: rgba(0,206,201,0.12);
+        }
+        .product-card.card-confluence:hover { border-color: rgba(0,206,201,0.25); }
+        .product-card .card-icon {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+        .product-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .product-card.card-signal h3 { color: var(--coral); }
+        .product-card.card-moments h3 { color: var(--accent); }
+        .product-card.card-confluence h3 { color: var(--teal); }
+        .product-card p {
+            font-size: 0.75rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ── SCREENSHOT ── */
+        .screenshot-block {
+            margin: 2.5rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .screenshot-block::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--purple-dark), var(--accent), transparent);
+        }
+        .screenshot-block img {
+            width: 100%; display: block;
+        }
+        .screenshot-caption {
+            padding: 0.8rem 1.2rem;
+            background: rgba(18,14,28,0.8);
+            font-size: 0.68rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-family: 'Space Grotesk', sans-serif;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .screenshot-caption .cap-dot {
+            width: 4px; height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* ── PIPELINE ── */
+        .pipeline {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin: 2.5rem 0;
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+        .pipe-node {
+            padding: 0.8rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--lavender);
+            background: rgba(118,74,226,0.06);
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        .pipe-node:hover {
+            background: rgba(118,74,226,0.12);
+            border-color: var(--border-strong);
+        }
+        .pipe-arrow {
+            color: var(--muted);
+            font-size: 0.7rem;
+            padding: 0 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* ── ENGINE SUB-BOXES ── */
+        .engine-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0 2.5rem;
+        }
+        .engine-step {
+            padding: 0.45rem 0.9rem;
+            border: 1px solid rgba(225,112,85,0.15);
+            border-radius: 3px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--coral);
+            background: rgba(225,112,85,0.04);
+        }
+
+        /* ── CATEGORY TABLE ── */
+        .cat-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        .cat-table th {
+            text-align: left;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.58rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            padding: 0.6rem 0.8rem;
+            border-bottom: 1px solid var(--border-strong);
+        }
+        .cat-table td {
+            padding: 0.7rem 0.8rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.78rem;
+        }
+        .cat-table td:first-child {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: var(--accent);
+            white-space: nowrap;
+            width: 140px;
+        }
+        .cat-table td:last-child { color: var(--dim); }
+
+        /* ── REVIEW UI WIREFRAME ── */
+        .wireframe {
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 2.5rem 0;
+            background: rgba(18,14,28,0.4);
+        }
+        .wire-header {
+            padding: 0.5rem 1rem;
+            background: rgba(118,74,226,0.08);
+            border-bottom: 1px solid var(--border);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+        }
+        .wire-body {
+            display: grid;
+            grid-template-columns: 180px 1fr 200px;
+            min-height: 320px;
+        }
+        @media (max-width: 700px) { .wire-body { grid-template-columns: 1fr; } }
+        .wire-col {
+            padding: 1rem;
+            border-right: 1px solid var(--border);
+        }
+        .wire-col:last-child { border-right: none; }
+        .wire-col-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.52rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+        .wire-item {
+            padding: 0.35rem 0.6rem;
+            font-size: 0.68rem;
+            color: var(--dim);
+            border-left: 2px solid transparent;
+            margin-bottom: 0.3rem;
+            cursor: default;
+            transition: all 0.15s;
+            border-radius: 2px;
+        }
+        .wire-item:hover {
+            background: rgba(147,141,238,0.06);
+            border-left-color: var(--accent);
+            color: var(--text);
+        }
+        .wire-item.active {
+            background: rgba(147,141,238,0.1);
+            border-left-color: var(--accent);
+            color: var(--text);
+        }
+        .wire-item.signal { border-left-color: var(--coral); }
+        .wire-item.confluence-item { border-left-color: var(--teal); }
+        .wire-preview-box {
+            background: rgba(10,10,10,0.5);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1rem;
+            height: calc(100% - 2rem);
+            display: flex; flex-direction: column; gap: 0.6rem;
+        }
+        .wire-preview-img {
+            width: 100%; height: 100px;
+            background: linear-gradient(135deg, rgba(225,112,85,0.1), rgba(10,10,10,0.8));
+            border-radius: 3px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.6rem; color: var(--muted);
+            font-family: 'Space Grotesk', sans-serif;
+            text-transform: uppercase; letter-spacing: 0.08em;
+        }
+        .wire-preview-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.82rem; font-weight: 600;
+        }
+        .wire-preview-text { font-size: 0.7rem; color: var(--dim); line-height: 1.5; }
+        .wire-preview-alt { font-size: 0.58rem; color: var(--muted); font-style: italic; }
+        .wire-meta-item {
+            font-size: 0.62rem; color: var(--dim);
+            padding: 0.25rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .wire-meta-item span {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 0.1rem;
+        }
+        .wire-footer {
+            display: flex; gap: 0.5rem;
+            padding: 0.8rem 1rem;
+            border-top: 1px solid var(--border);
+            background: rgba(10,10,10,0.4);
+        }
+        .wire-btn {
+            padding: 0.35rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.52rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--dim);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .wire-btn:hover { border-color: var(--accent); color: var(--text); }
+        .wire-btn.primary {
+            background: var(--purple-dark);
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        /* ── CLOSING ── */
+        .closing {
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+        }
+        .closing::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 50% 80%, rgba(118,74,226,0.06), transparent 60%);
+        }
+        .closing h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .closing p {
+            font-size: 0.9rem;
+            color: var(--dim);
+            max-width: 480px;
+            margin: 0 auto 0.5rem;
+            position: relative;
+        }
+        .closing .strong-line {
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        .closing-footer {
+            margin-top: 3rem;
+            font-size: 0.62rem;
+            color: var(--muted);
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="demo-nav">
+    <div class="demo-nav-brand">
+        <span class="dot"></span>
+        Frontier Signal
+    </div>
+    <div class="demo-nav-links">
+        <a href="#product">Product</a>
+        <a href="#intelligence">Intelligence</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#review">Review UI</a>
+        <a href="index.html" class="btn-app">Open App →</a>
+    </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+    <div class="hero-badge">Hackathon Demo · March 2026</div>
+    <h1>Frontier <span>Signal</span></h1>
+    <p class="hero-sub">
+        The sensing layer behind the Frontier Tower newsletter.
+        It transforms a dense stream of events into a structured, reviewable map of
+        what matters next, what just mattered, and what patterns are emerging across the building.
+    </p>
+    <div class="hero-quote">
+        <p>Instead of automating email alone, Frontier Signal automates editorial discovery.
+           This makes Frontier Tower legible not as a calendar, but as a living system.</p>
+        <div class="attr">The newsletter is downstream. The real product is the upstream intelligence pipeline.</div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ WHAT IS FT ═══ -->
+<section class="section">
+    <div class="section-label">Context</div>
+    <h2>What is Frontier Tower</h2>
+    <p>
+        Frontier Tower is a dense ecosystem of builders, researchers, founders, artists, operators,
+        and experimental communities whose events often matter more <em>in relation to one another</em>
+        than in isolation.
+    </p>
+    <p>
+        Frontier Signal exists to take a pulse on Frontier Tower as a living system.
+        It does not summarize activity. It detects what changes attention, interpretation,
+        or action across the building.
+    </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ PRODUCT STRUCTURE ═══ -->
+<section class="section" id="product">
+    <div class="section-label">Product Structure</div>
+    <h2>Three layers of signal</h2>
+
+    <div class="product-grid">
+        <div class="product-card card-signal">
+            <div class="card-icon">🔺</div>
+            <h3>Forward Signal</h3>
+            <p>What deserves attention next. Future-facing cards that orient the reader toward emerging moments before they happen.</p>
+        </div>
+        <div class="product-card card-moments">
+            <div class="card-icon">⚡</div>
+            <h3>Key Moments</h3>
+            <p>What already proved meaningful. Curated hero cards capturing the events and inflection points that shaped the building.</p>
+        </div>
+        <div class="product-card card-confluence">
+            <div class="card-icon">🧭</div>
+            <h3>Confluence</h3>
+            <p>What becomes visible when multiple events are interpreted together — the hidden structure beneath the surface.</p>
+        </div>
+    </div>
+
+    <!-- Forward Signal screenshot -->
+    <div class="screenshot-block">
+        <img src="images/demo-forward-signal.png" alt="Forward Signal section">
+        <div class="screenshot-caption"><span class="cap-dot"></span> Forward Signal — hero cards with future-facing editorial</div>
+    </div>
+
+    <!-- Key Moments screenshot -->
+    <div class="screenshot-block">
+        <img src="images/demo-key-moments.png" alt="Key Moments section">
+        <div class="screenshot-caption"><span class="cap-dot"></span> Key Moments — curated media-rich cards</div>
+    </div>
+
+    <!-- Confluence screenshot -->
+    <div class="screenshot-block">
+        <img src="images/demo-confluence.png" alt="Confluence section">
+        <div class="screenshot-caption"><span class="cap-dot"></span> Confluence — pattern recognition across event clusters</div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ INTELLIGENCE MODEL ═══ -->
+<section class="section" id="intelligence">
+    <div class="section-label">Internal Intelligence Model</div>
+    <h2>How the engine reasons</h2>
+    <p>Raw inputs are classified before translation into editorial output.</p>
+
+    <table class="cat-table">
+        <thead><tr><th>Category</th><th>What it captures</th></tr></thead>
+        <tbody>
+            <tr><td>Builds</td><td>What shipped or became usable</td></tr>
+            <tr><td>Shifts</td><td>What changed the ground beneath builders</td></tr>
+            <tr><td>Forks</td><td>Where meaningful choices or tensions are emerging</td></tr>
+            <tr><td>Convergences</td><td>Where separate threads begin to touch</td></tr>
+            <tr><td>Calendar</td><td>Upcoming moments with urgency or opportunity</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ ARCHITECTURE ═══ -->
+<section class="section" id="architecture">
+    <div class="section-label">Architecture</div>
+    <h2>Pipeline</h2>
+
+    <div class="pipeline">
+        <div class="pipe-node">Raw Inputs</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-node">Signal Engine</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-node">Candidate Queue</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-node">Review Interface</div>
+        <span class="pipe-arrow">→</span>
+        <div class="pipe-node">Publish Everywhere</div>
+    </div>
+
+    <p style="color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.5rem;">Signal Engine sub-processes</p>
+    <div class="engine-grid">
+        <div class="engine-step">normalize</div>
+        <div class="engine-step">score</div>
+        <div class="engine-step">cluster</div>
+        <div class="engine-step">extract themes</div>
+        <div class="engine-step">generate candidates</div>
+    </div>
+
+    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; margin: 2rem 0 0.8rem; color: var(--lavender);">Workflow</h3>
+
+    <table class="cat-table">
+        <thead><tr><th>Stage</th><th>Details</th></tr></thead>
+        <tbody>
+            <tr><td>Inputs</td><td>Events API, descriptions, RSVP counts, floor/location data, ecosystem signals</td></tr>
+            <tr><td>Processing</td><td>Normalization → deduplication → scoring → theme extraction → confluence detection → candidate generation</td></tr>
+            <tr><td>Governance</td><td>Committee/leadership review to approve, edit, reject, and reorder</td></tr>
+            <tr><td>Outputs</td><td>Hyperblog first, email second, social and spatial layers later</td></tr>
+        </tbody>
+    </table>
+
+    <!-- App screenshot -->
+    <div class="screenshot-block">
+        <img src="images/demo-landing.png" alt="App interface">
+        <div class="screenshot-caption"><span class="cap-dot"></span> Builder interface — data ingestion, floor mapping, and signal synthesis</div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ REVIEW UI ═══ -->
+<section class="section" id="review">
+    <div class="section-label">Target Interface</div>
+    <h2>Review UI</h2>
+    <p>Leadership reviews, edits, and approves candidate cards before publishing.</p>
+
+    <div class="wireframe">
+        <div class="wire-header">Review Interface — Candidate Queue</div>
+        <div class="wire-body">
+            <!-- Left rail -->
+            <div class="wire-col">
+                <div class="wire-col-title">Candidate Queue</div>
+                <div style="font-size:0.5rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--coral); margin:0.5rem 0 0.3rem; font-family:'Space Grotesk',sans-serif;">Forward Signal</div>
+                <div class="wire-item signal active">▸ Frontier Day — Year One</div>
+                <div class="wire-item signal">▸ Ethereum House × Vibe Coding</div>
+                <div class="wire-item signal">▸ Urban Resilience</div>
+                <div style="font-size:0.5rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal); margin:0.8rem 0 0.3rem; font-family:'Space Grotesk',sans-serif;">Confluence</div>
+                <div class="wire-item confluence-item">▸ The April 4 Stack</div>
+                <div class="wire-item confluence-item">▸ Proximity as Protocol</div>
+            </div>
+            <!-- Center preview -->
+            <div class="wire-col">
+                <div class="wire-col-title">Card Preview</div>
+                <div class="wire-preview-box">
+                    <div class="wire-preview-img">image / video</div>
+                    <div class="wire-preview-title">Frontier Day — Year One</div>
+                    <div class="wire-preview-text">One year since the Tower opened its doors and the building has already developed its own gravitational field…</div>
+                    <div class="wire-preview-alt">↻ 2 alternate variants available</div>
+                </div>
+            </div>
+            <!-- Right rail -->
+            <div class="wire-col" style="border-right:none;">
+                <div class="wire-col-title">Why This Surfaced</div>
+                <div class="wire-meta-item"><span>Source events</span>3 linked events</div>
+                <div class="wire-meta-item"><span>RSVP Count</span>240+ registered</div>
+                <div class="wire-meta-item"><span>Themes</span>milestone, density, identity</div>
+                <div class="wire-meta-item"><span>Tension Pairs</span>celebration vs. checkpoint</div>
+                <div class="wire-meta-item"><span>Confidence</span>0.92</div>
+                <div class="wire-meta-item"><span>Score</span>87 / 100</div>
+            </div>
+        </div>
+        <div class="wire-footer">
+            <button class="wire-btn primary">Approve</button>
+            <button class="wire-btn">Edit</button>
+            <button class="wire-btn">Reject</button>
+            <button class="wire-btn">Reorder</button>
+            <button class="wire-btn">Move Section</button>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CLOSING ═══ -->
+<section class="closing">
+    <h2>Why this matters</h2>
+    <p>Most event tools answer: <em>What is happening?</em></p>
+    <p class="strong-line">Frontier Signal answers: What matters here now — and why?</p>
+    <p style="margin-top: 1rem;">That's the layer people actually need.</p>
+    <div class="closing-footer">995 Market St · San Francisco</div>
+</section>
+
+</body>
+</html>
