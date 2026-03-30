@@ -38,6 +38,6 @@ window.FORWARD_SIGNAL = [
     location: '995 Market St \u2192 City Walk',
     description: 'A 3:30 AM memorial walk retracing the 1906 earthquake route is the kind of event that only makes sense inside a building obsessed with the future. One hundred twenty years of seismic memory meets the Tower\u2019s own experiment in structural density. The walk is the thesis: resilience isn\u2019t engineered from above, it\u2019s practiced in the dark, on foot, by people who chose to show up before dawn.',
     url: null,
-    media: { type: 'image', src: 'https://images.unsplash.com/photo-1514569338764-29f12b2f1640?w=800&q=80' }
+    media: { type: 'image', src: 'https://images.unsplash.com/photo-1518349619113-03114f06ac3a?w=800&q=80' }
   }
 ];
